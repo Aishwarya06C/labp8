@@ -15,8 +15,8 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <sonar.projectKey>explab9</sonar.projectKey>
-        <sonar.projectName>explab9</sonar.projectName>
+        <sonar.projectKey>calculator-maven-analysis</sonar.projectKey>
+        <sonar.projectName>calculator-maven-analysis</sonar.projectName>
     </properties>
 
     <dependencies>
