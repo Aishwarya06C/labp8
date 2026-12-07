@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -7,22 +8,31 @@ pipeline {
     }
 
     stages {
-        stage('Validate') {
+
+        stage('Checkout') {
             steps {
-                sh 'mvn validate'
+                checkout scm
             }
         }
 
         stage('Build and Test') {
             steps {
-                sh 'mvn clean package'
+                sh 'mvn clean verify'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Local') {
+                    sh 'mvn sonar:sonar'
+                }
             }
         }
     }
 
     post {
         always {
-            junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
+            junit 'target/surefire-reports/*.xml'
         }
     }
 }
